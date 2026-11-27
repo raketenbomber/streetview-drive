@@ -1,0 +1,256 @@
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hud > * {
+  pointer-events: auto;
+}
+
+.top {
+  position: absolute;
+  top: calc(var(--safe-top) + var(--gutter));
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+  animation: fade-in 400ms;
+}
+
+.top > * {
+  pointer-events: auto;
+}
+
+.glassButton {
+  background: rgba(10, 14, 20, 0.62);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+}
+
+.titleBlock {
+  display: grid;
+  min-width: 0;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.routeTitle {
+  font: 650 17px/1.25 var(--font-display);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nextWaypoint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.demoChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(43, 224, 196, 0.14);
+  color: var(--accent-2);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.center {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.side {
+  position: absolute;
+  top: calc(var(--safe-top) + var(--gutter) + 64px);
+  right: var(--gutter);
+}
+
+.bottom {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--gutter) + var(--safe-bottom));
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px 12px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, rgba(14, 18, 26, 0.62), rgba(9, 12, 18, 0.8));
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  animation: rise-in 420ms var(--ease-out);
+}
+
+.readout {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.controlsRow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.rowEnd {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.help {
+  position: absolute;
+  top: calc(var(--safe-top) + var(--gutter) + 56px);
+  right: var(--gutter);
+  z-index: 30;
+  width: min(340px, calc(100vw - 2 * var(--gutter)));
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: rgba(14, 18, 26, 0.92);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  animation: rise-in 200ms var(--ease-out);
+}
+
+.helpHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.helpClose {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+}
+
+.helpClose:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.help dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.help dl div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.help dt {
+  display: flex;
+  gap: 4px;
+}
+
+.help dd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.help p {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1100px) {
+  .controlsRow {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .bottom {
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + var(--safe-bottom));
+    padding: 12px 14px 10px;
+    gap: 8px;
+    border-radius: var(--radius-lg);
+  }
+
+  .readout {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .controlsRow {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 8px;
+  }
+
+  .controlsRow > :first-child {
+    order: 2;
+  }
+
+  .rowEnd {
+    display: none;
+  }
+
+  .top {
+    gap: 8px;
+  }
+
+  .top .glassButton {
+    padding: 0 10px;
+  }
+
+  .nextWaypoint {
+    display: none;
+  }
+
+  .side {
+    top: auto;
+    right: 8px;
+    bottom: calc(var(--drive-bottom-offset, 260px) + 8px);
+  }
+
+  .center {
+    top: 30%;
+    width: calc(100vw - 24px);
+  }
+}

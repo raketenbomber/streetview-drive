@@ -1,0 +1,64 @@
+.stack {
+  position: fixed;
+  top: calc(var(--safe-top) + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: grid;
+  gap: 8px;
+  width: min(480px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.notice {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(16, 21, 30, 0.88);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+  pointer-events: auto;
+  animation: rise-in 260ms var(--ease-out);
+}
+
+.info svg:first-child {
+  color: var(--accent);
+}
+
+.success svg:first-child {
+  color: var(--success);
+}
+
+.warning svg:first-child {
+  color: var(--warning);
+}
+
+.error {
+  border-color: rgba(255, 93, 108, 0.35);
+}
+
+.error svg:first-child {
+  color: var(--danger);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+}
+
+.close:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}

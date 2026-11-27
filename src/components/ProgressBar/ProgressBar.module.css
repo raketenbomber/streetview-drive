@@ -1,0 +1,187 @@
+.progress {
+  display: grid;
+  gap: 6px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.header strong {
+  color: var(--text);
+  font-weight: 650;
+  font-size: 15px;
+}
+
+.separator {
+  margin: 0 8px;
+  color: var(--text-muted);
+}
+
+.track {
+  --progress: 0;
+  --hover: 0;
+  position: relative;
+  height: 28px;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+  border-radius: 8px;
+}
+
+.track:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transition:
+    height 160ms var(--ease-out),
+    margin 160ms var(--ease-out);
+}
+
+.track:hover .rail,
+.active .rail {
+  height: 8px;
+  margin-top: -4px;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(var(--progress));
+  background: linear-gradient(90deg, var(--accent) 0%, #5aa6ff 70%, var(--accent-2) 100%);
+  will-change: transform;
+}
+
+.knobTrack {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--progress) * 100%));
+  will-change: transform;
+  pointer-events: none;
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 4px rgba(61, 139, 255, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: transform 140ms var(--ease-out);
+}
+
+.track:hover .knob,
+.active .knob {
+  transform: scale(1.18);
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #1c2533;
+  z-index: 2;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 200ms;
+}
+
+.marker:hover,
+.marker:focus-visible {
+  transform: scale(1.3);
+}
+
+.markerPassed {
+  background: var(--accent);
+}
+
+.markerLabel {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(10, 14, 20, 0.92);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 140ms,
+    transform 140ms var(--ease-out);
+}
+
+.marker:hover .markerLabel,
+.marker:focus-visible .markerLabel {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: calc(var(--hover) * 100%);
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(10, 14, 20, 0.92);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms;
+}
+
+.track:hover .tooltip,
+.active .tooltip {
+  opacity: 1;
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+@media (hover: none) {
+  .track {
+    height: 34px;
+  }
+}
+
+.tooltip:empty {
+  display: none;
+}

@@ -1,0 +1,21 @@
+/** Dezenter Dark Style für Karten ohne Map-ID (JSON-Styling der Maps JavaScript API). */
+export const DARK_MAP_STYLE: google.maps.MapTypeStyle[] = [
+  { elementType: 'geometry', stylers: [{ color: '#151a22' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#0d1117' }] },
+  { elementType: 'labels.text.fill', stylers: [{ color: '#7d8796' }] },
+  { featureType: 'administrative', elementType: 'geometry', stylers: [{ color: '#2a3140' }] },
+  { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#aab4c3' }] },
+  { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+  { featureType: 'poi.park', elementType: 'geometry', stylers: [{ visibility: 'on' }, { color: '#16231d' }] },
+  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#262d39' }] },
+  { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#1b212b' }] },
+  { featureType: 'road', elementType: 'labels.text.fill', stylers: [{ color: '#8792a3' }] },
+  { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#36404f' }] },
+  { featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [{ color: '#1f2530' }] },
+  { featureType: 'road.highway', elementType: 'labels.text.fill', stylers: [{ color: '#b3bdcc' }] },
+  { featureType: 'road.local', elementType: 'labels', stylers: [{ visibility: 'simplified' }] },
+  { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0a1220' }] },
+  { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#3b4a60' }] },
+  { featureType: 'landscape.natural', elementType: 'geometry', stylers: [{ color: '#141a21' }] },
+];

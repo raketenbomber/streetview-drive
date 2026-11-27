@@ -1,0 +1,94 @@
+.host {
+  position: absolute;
+  z-index: 5;
+  overflow: hidden;
+  background: #121821;
+  transition:
+    top 420ms var(--ease-in-out),
+    right 420ms var(--ease-in-out),
+    bottom 420ms var(--ease-in-out),
+    left 420ms var(--ease-in-out),
+    width 420ms var(--ease-in-out),
+    height 420ms var(--ease-in-out),
+    border-radius 420ms var(--ease-in-out),
+    box-shadow 420ms;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.planner {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.drive,
+.drive-expanded {
+  z-index: 15;
+  top: auto;
+  left: auto;
+  right: var(--gutter);
+  bottom: calc(var(--drive-bottom-offset, 190px) + 12px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.drive {
+  width: 300px;
+  height: 190px;
+}
+
+.drive-expanded {
+  width: min(620px, calc(100vw - 2 * var(--gutter)));
+  height: min(440px, calc(100dvh - var(--drive-bottom-offset, 190px) - 110px));
+}
+
+.controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(10, 14, 20, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text);
+  transition: background-color 140ms;
+}
+
+.control:hover {
+  background: rgba(30, 38, 52, 0.95);
+}
+
+@media (max-width: 700px) {
+  .drive {
+    top: calc(var(--safe-top) + 64px);
+    bottom: auto;
+    width: 132px;
+    height: 112px;
+  }
+
+  .drive-expanded {
+    top: calc(var(--safe-top) + 64px);
+    bottom: auto;
+    width: calc(100vw - 2 * var(--gutter));
+    height: 46dvh;
+  }
+}

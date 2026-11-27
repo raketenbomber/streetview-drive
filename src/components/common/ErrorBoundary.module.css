@@ -1,0 +1,49 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: radial-gradient(circle at 50% 30%, #101826, var(--bg) 70%);
+}
+
+.card {
+  width: min(460px, 100%);
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.card h1 {
+  margin: 0;
+  font: 650 22px/1.2 var(--font-display);
+}
+
+.card p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(255, 93, 108, 0.14);
+  color: var(--danger);
+}
+
+.card details {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.card code {
+  display: block;
+  margin-top: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

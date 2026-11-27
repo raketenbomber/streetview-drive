@@ -1,0 +1,120 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(61, 139, 255, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(43, 224, 196, 0.1), transparent 40%),
+    var(--bg);
+}
+
+.card {
+  width: min(560px, 100%);
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  display: grid;
+  gap: 14px;
+  animation: rise-in 380ms var(--ease-out);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.iconError {
+  background: rgba(255, 93, 108, 0.14);
+  color: var(--danger);
+}
+
+.title {
+  margin: 0;
+  font: 680 24px/1.2 var(--font-display);
+}
+
+.text {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.text code,
+.list code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+}
+
+.list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-secondary);
+  display: grid;
+  gap: 6px;
+}
+
+.code {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border);
+  font-family: 'Cascadia Code', Consolas, monospace;
+  font-size: 13px;
+  color: var(--accent-2);
+  overflow-x: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.details {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.details summary {
+  cursor: pointer;
+}
+
+.details small {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+.keyForm {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.3);
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
